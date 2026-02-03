@@ -5,6 +5,7 @@ function App() {
     return (
         <>
             <div className="App">
+                <SkullTracker />
                 <header className="App-header">
                     <h1>Skull OverWatch</h1>
                 </header>
@@ -13,7 +14,7 @@ function App() {
                         <button>first</button>
                         <button>second</button>
                     </div>
-                    <SkullTracker />
+
                     <div className="buttonsContainer" id="buttons-container2">
                         <button>third</button>
                         <button>fourth</button>

@@ -36,15 +36,16 @@ function SkullTracker() {
     const POINT_LIGHT_2_INTENSITY = 0.5;      // 0.0 to 2.0
 
     // MOUSE TRACKING SETTINGS
-    const MOUSE_SENSITIVITY_HORIZONTAL = 0.3; // How much it rotates left/right (0.1 to 1.0)
-    const MOUSE_SENSITIVITY_VERTICAL = 0.2;   // How much it rotates up/down (0.1 to 1.0)
-    const TRACKING_DELAY = 0.02;              // How slowly it follows (0.01 = slow, 0.1 = fast)
+    const MOUSE_SENSITIVITY_HORIZONTAL = 0.6; // How much it rotates left/right (0.1 to 1.0)
+    const MOUSE_SENSITIVITY_VERTICAL = 0.5;   // How much it rotates up/down (0.1 to 1.0)
+    const TRACKING_DELAY = 0.05;              // How slowly it follows (0.01 = slow, 0.1 = fast)
     const INVERT_HORIZONTAL = false;          // Set to true to invert left/right
     const INVERT_VERTICAL = false;            // Set to true to invert up/down
 
     // SKULL POSITION & SIZE
     const SKULL_SCALE = 5;                    // Size multiplier (1 to 5)
-    const CAMERA_DISTANCE = 12;                // How far camera is from skull (3 to 10)
+    const CAMERA_DISTANCE = 6;                // How far camera is from skull (3 to 10)
+    const X_SKULL_POSITION = 4;
 
     // ANIMATION SETTINGS
     const FLOATING_SPEED = 0.0008;            // Speed of up/down float (0.0005 to 0.002)
@@ -72,8 +73,8 @@ function SkullTracker() {
 
         // Camera
         const camera = new THREE.PerspectiveCamera(
-            95,
-            CANVAS_WIDTH / CANVAS_HEIGHT,
+            75,
+            window.innerWidth / window.innerHeight,
             0.1,
             1000
         );
@@ -81,13 +82,16 @@ function SkullTracker() {
 
         // Renderer
         const renderer = new THREE.WebGLRenderer({
-            canvas: canvas,
+            canvas: document.querySelector('#canvas'),
             antialias: true,
             alpha: true
         });
-        renderer.setSize(CANVAS_WIDTH, CANVAS_HEIGHT);
+        renderer.setSize(window.innerWidth, window.innerHeight);
         renderer.setPixelRatio(window.devicePixelRatio);
         renderer.shadowMap.enabled = true;
+        camera.position.setZ(5);
+        camera.position.setX(0);
+        camera.position.setY(0.5);
 
         // Lighting
         const ambientLight = new THREE.AmbientLight(AMBIENT_LIGHT_COLOR, AMBIENT_LIGHT_INTENSITY);
@@ -200,7 +204,7 @@ function SkullTracker() {
                 skull.rotation.x += (targetRotationX - skull.rotation.x) * TRACKING_DELAY;
 
                 // Floating animation
-                skull.position.y = Math.sin(Date.now() * FLOATING_SPEED) * FLOATING_AMOUNT;
+                // skull.position.y = Math.sin(Date.now() * FLOATING_SPEED) * FLOATING_AMOUNT;
 
                 // Breathing scale animation
                 const breathe = 1 + Math.sin(Date.now() * BREATHING_SPEED) * BREATHING_AMOUNT;

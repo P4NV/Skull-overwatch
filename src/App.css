@@ -14,8 +14,12 @@
     justify-content: center;
     align-items: center;
 }
+.App-Header{
+    position: absolute;
+}
 main{
     display: flex;
+    position: relative;
     flex-direction: row;
     justify-content: center;
     align-items: center;
@@ -23,12 +27,9 @@ main{
     height: 100vh;
 }
 #canvas{
-    margin: auto;
     position: fixed;
     top: 0;
-    bottom: 0;
     left: 0;
-    right: 0;
 }
 .buttonsContainer{
     display: flex;
