@@ -219,7 +219,7 @@ function SkullTracker() {
             scene.clear();
             renderer.dispose();
         };
-    }, []);
+    }, [INVERT_VERTICAL,INVERT_HORIZONTAL]);
 
     return (
         <div style={{ position: 'relative', width: CANVAS_WIDTH + 'px', height: CANVAS_HEIGHT + 'px' }}>
